@@ -35,10 +35,11 @@ import java.util.concurrent.Executors
 import kotlin.concurrent.thread
 
 class MainActivity : ComponentActivity() {
-    private val transport = AgentTransport(this)
+    private val transport = AgentTransport()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        transport.setContext(applicationContext)
         WindowCompat.setDecorFitsSystemWindows(window, false)
         window.statusBarColor = AppColors.HeaderBg.toArgb()
         window.navigationBarColor = AppColors.NavBgBottom.toArgb()
@@ -230,8 +231,8 @@ private fun MobileMouseApp(transport: AgentTransport) {
     }
 }
 
-internal class AgentTransport(context: Context) {
-    private val prefs = context.getSharedPreferences("mobile_mouse", Context.MODE_PRIVATE)
+internal class AgentTransport {
+    private var prefs: android.content.SharedPreferences? = null
     var onStatus: ((Boolean, String, String) -> Unit)? = null
     var onLatency: ((Int) -> Unit)? = null
 
@@ -243,12 +244,16 @@ internal class AgentTransport(context: Context) {
     @Volatile private var lastRttMs = -1
     private val sender = Executors.newSingleThreadExecutor()
     val savedEndpoints: List<String>
-        get() = prefs.getStringSet("endpoints", emptySet())?.toList()?.sorted() ?: emptyList()
+        get() = prefs?.getStringSet("endpoints", emptySet())?.toList()?.sorted() ?: emptyList()
+
+    fun setContext(context: Context) {
+        prefs = context.getSharedPreferences("mobile_mouse", Context.MODE_PRIVATE)
+    }
 
     private fun rememberEndpoint(ip: String) {
-        val values = prefs.getStringSet("endpoints", emptySet())?.toMutableSet() ?: mutableSetOf()
+        val values = prefs?.getStringSet("endpoints", emptySet())?.toMutableSet() ?: mutableSetOf()
         values.add(ip)
-        prefs.edit().putStringSet("endpoints", values).apply()
+        prefs?.edit()?.putStringSet("endpoints", values)?.apply()
     }
 
     private val deviceDisplayName: String by lazy {
