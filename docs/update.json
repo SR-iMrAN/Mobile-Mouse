@@ -1,8 +1,8 @@
 {
-  "androidVersionCode": 3,
-  "androidVersionName": "1.2",
+  "androidVersionCode": 4,
+  "androidVersionName": "1.3",
   "apkUrl": "https://github.com/SR-iMrAN/Mobile-Mouse/releases/latest/download/MobileMouse.apk",
-  "windowsVersion": "1.2.0",
+  "windowsVersion": "1.3.0",
   "windowsInstallerUrl": "https://github.com/SR-iMrAN/Mobile-Mouse/releases/latest/download/MobileMouse-Setup.exe",
-  "notes": "Added QR pairing, saved PC switching, startup support, developer/download links, and a persistent keyboard name."
+  "notes": "Fixed keyboard name display and added the in-app update prompt."
 }

@@ -99,32 +99,17 @@ internal fun KeyboardModeScreen(
     ) {
         // Device name + top-right window controls
         Row(
-            modifier = Modifier.fillMaxWidth().height(24.dp).padding(end = 6.dp),
+            modifier = Modifier.fillMaxWidth().height(38.dp).padding(end = 6.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            TextField(
-                value = deviceName,
-                onValueChange = {
-                    deviceName = it.take(24)
-                    prefs.edit().putString("device_name", deviceName).apply()
-                },
-                singleLine = true,
-                placeholder = { Text("Device name", color = Color(0xFF57D5FF).copy(alpha = 0.55f), fontSize = 14.sp) },
-                colors = TextFieldDefaults.colors(
-                    focusedContainerColor = Color(0xFF10253F),
-                    unfocusedContainerColor = Color(0xFF10253F),
-                    focusedTextColor = Color(0xFF57D5FF),
-                    unfocusedTextColor = Color(0xFF57D5FF),
-                    focusedIndicatorColor = Color(0xFF57D5FF),
-                    unfocusedIndicatorColor = Color(0xFF2E4161)
-                ),
-                textStyle = androidx.compose.ui.text.TextStyle(
-                    color = Color(0xFF57D5FF),
-                    fontSize = 18.sp,
-                    fontWeight = androidx.compose.ui.text.font.FontWeight.Bold
-                ),
-                modifier = Modifier.width(220.dp).height(34.dp)
+            Text(
+                text = deviceName.uppercase(),
+                color = Color(0xFFFF2F68),
+                fontSize = 22.sp,
+                fontWeight = androidx.compose.ui.text.font.FontWeight.ExtraBold,
+                modifier = Modifier.width(220.dp).height(34.dp),
+                letterSpacing = 1.sp
             )
             Row(verticalAlignment = Alignment.CenterVertically) {
             TopBarActionIcon(onClick = onClose) {
