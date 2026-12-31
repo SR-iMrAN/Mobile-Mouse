@@ -1,5 +1,5 @@
 #define AppName "Mobile Mouse"
-#define AppVersion "1.1"
+#define AppVersion "1.2"
 #define AppPublisher "Imran"
 #define AppExeName "WindowsAgent.exe"
 
@@ -26,3 +26,6 @@ Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppExeName}"
 
 [Run]
 Filename: "{app}\{#AppExeName}"; Description: "Launch {#AppName}"; Flags: nowait postinstall skipifsilent
+
+[Registry]
+Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: string; ValueName: "{#AppName}"; ValueData: """{app}\{#AppExeName}"""; Flags: uninsdeletevalue

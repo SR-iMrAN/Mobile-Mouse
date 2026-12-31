@@ -1,9 +1,11 @@
 package com.mobilemouse
 
 import android.app.Activity
+import android.content.Context
 import android.content.pm.ActivityInfo
 import android.os.Build
 import android.os.Bundle
+import android.content.Intent
 import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
@@ -33,7 +35,7 @@ import java.util.concurrent.Executors
 import kotlin.concurrent.thread
 
 class MainActivity : ComponentActivity() {
-    private val transport = AgentTransport()
+    private val transport = AgentTransport(this)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -63,6 +65,18 @@ class MainActivity : ComponentActivity() {
     override fun onDestroy() {
         super.onDestroy()
         transport.stop()
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        val result = com.journeyapps.barcodescanner.ScanContract()
+            .parseResult(resultCode, data)
+        val scanned = result.contents?.trim().orEmpty()
+        val prefix = "mobilemouse://"
+        if (scanned.startsWith(prefix, ignoreCase = true)) {
+            val endpoint = scanned.removePrefix(prefix).substringBefore("/")
+            transport.connectToIp(endpoint.substringBefore(":"))
+        }
     }
 }
 
@@ -176,7 +190,8 @@ private fun MobileMouseApp(transport: AgentTransport) {
                     Mode.TYPE -> TypeModeScreen(
                         transport = transport,
                         sensitivity = sensitivity,
-                        tapToClick = tapToClick
+                        tapToClick = tapToClick,
+                        onSwitchMode = { mode = it }
                     )
                     Mode.SETTINGS -> SettingsScreen(
                         connected = connected,
@@ -191,7 +206,9 @@ private fun MobileMouseApp(transport: AgentTransport) {
                         onTapToClickChange = { tapToClick = it },
                         onNaturalScrollChange = { naturalScroll = it },
                         onReconnect = { transport.discover() },
-                        onManualConnect = { ip -> transport.connectToIp(ip) }
+                        onManualConnect = { ip -> transport.connectToIp(ip) },
+                        savedEndpoints = transport.savedEndpoints,
+                        onSwitchDevice = { ip -> transport.connectToIp(ip) }
                     )
                     Mode.KEYBOARD -> {}
                 }
@@ -213,7 +230,8 @@ private fun MobileMouseApp(transport: AgentTransport) {
     }
 }
 
-internal class AgentTransport {
+internal class AgentTransport(context: Context) {
+    private val prefs = context.getSharedPreferences("mobile_mouse", Context.MODE_PRIVATE)
     var onStatus: ((Boolean, String, String) -> Unit)? = null
     var onLatency: ((Int) -> Unit)? = null
 
@@ -224,6 +242,14 @@ internal class AgentTransport {
     @Volatile private var allowAutoDiscover = true
     @Volatile private var lastRttMs = -1
     private val sender = Executors.newSingleThreadExecutor()
+    val savedEndpoints: List<String>
+        get() = prefs.getStringSet("endpoints", emptySet())?.toList()?.sorted() ?: emptyList()
+
+    private fun rememberEndpoint(ip: String) {
+        val values = prefs.getStringSet("endpoints", emptySet())?.toMutableSet() ?: mutableSetOf()
+        values.add(ip)
+        prefs.edit().putStringSet("endpoints", values).apply()
+    }
 
     private val deviceDisplayName: String by lazy {
         val model = Build.MODEL?.trim().orEmpty()
@@ -288,6 +314,7 @@ internal class AgentTransport {
             try {
                 val addr = InetAddress.getByName(ip)
                 serverAddress = addr
+                rememberEndpoint(ip)
                 val probe = "DISCOVER".toByteArray(StandardCharsets.UTF_8)
                 socket?.send(DatagramPacket(probe, probe.size, addr, AGENT_PORT))
             } catch (error: Exception) {
@@ -312,6 +339,7 @@ internal class AgentTransport {
                     when (type) {
                         "DISCOVER_RESPONSE" -> {
                             serverAddress = packet.address
+                            rememberEndpoint(packet.address.hostAddress ?: "")
                             heartbeatEnabled = true
                             val hostName = payload?.optString("name").orEmpty()
                             val label = if (hostName.isNotEmpty()) "$hostName (${packet.address.hostAddress}:$AGENT_PORT)"

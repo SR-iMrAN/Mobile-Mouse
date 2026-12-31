@@ -1,5 +1,6 @@
 package com.mobilemouse
 
+import android.content.Context
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -11,6 +12,8 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
+import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -18,6 +21,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.*
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.font.FontWeight
@@ -41,6 +45,9 @@ internal fun KeyboardModeScreen(
     transport: AgentTransport,
     onClose: () -> Unit
 ) {
+    val context = LocalContext.current
+    val prefs = remember { context.getSharedPreferences("mobile_mouse", Context.MODE_PRIVATE) }
+    var deviceName by remember { mutableStateOf(prefs.getString("device_name", "My PC") ?: "My PC") }
     var compactMode by remember { mutableStateOf(false) }
     var capsLockOn by remember { mutableStateOf(false) }
     var numLockOn by remember { mutableStateOf(true) }
@@ -93,9 +100,27 @@ internal fun KeyboardModeScreen(
         // Top-right window controls (—  ↗↙  ×) matching reference image
         Row(
             modifier = Modifier.fillMaxWidth().height(24.dp).padding(end = 6.dp),
-            horizontalArrangement = Arrangement.End,
+            horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
+            TextField(
+                value = deviceName,
+                onValueChange = {
+                    deviceName = it.take(24)
+                    prefs.edit().putString("device_name", deviceName).apply()
+                },
+                singleLine = true,
+                colors = TextFieldDefaults.colors(
+                    focusedContainerColor = Color(0xFF10253F),
+                    unfocusedContainerColor = Color(0xFF10253F),
+                    focusedTextColor = Color(0xFF57D5FF),
+                    unfocusedTextColor = Color(0xFF57D5FF),
+                    focusedIndicatorColor = Color(0xFF57D5FF),
+                    unfocusedIndicatorColor = Color(0xFF2E4161)
+                ),
+                modifier = Modifier.width(180.dp).height(24.dp)
+            )
+            Row(verticalAlignment = Alignment.CenterVertically) {
             TopBarActionIcon(onClick = onClose) {
                 Canvas(modifier = Modifier.size(13.dp)) {
                     drawLine(
@@ -128,6 +153,7 @@ internal fun KeyboardModeScreen(
                     drawLine(c, Offset(1.dp.toPx(), 1.dp.toPx()), Offset(size.width - 1.dp.toPx(), size.height - 1.dp.toPx()), s, StrokeCap.Round)
                     drawLine(c, Offset(size.width - 1.dp.toPx(), 1.dp.toPx()), Offset(1.dp.toPx(), size.height - 1.dp.toPx()), s, StrokeCap.Round)
                 }
+            }
             }
         }
 

@@ -1,6 +1,8 @@
 using System.Drawing.Drawing2D;
 using System.Drawing.Imaging;
 using System.Drawing.Text;
+using System.Diagnostics;
+using Microsoft.Win32;
 using System.Runtime.InteropServices;
 
 namespace WindowsAgent;
@@ -21,6 +23,8 @@ public partial class Form1 : Form
         BtnMinimize,
         BtnMaximize,
         BtnClose,
+        DeveloperLink,
+        DownloadSite,
         NavDashboard,
         NavPairDevices,
         NavSettings,
@@ -70,6 +74,14 @@ public partial class Form1 : Form
     public Form1()
     {
         InitializeComponent();
+        try
+        {
+            using var key = Registry.CurrentUser.CreateSubKey(
+                @"Software\Microsoft\Windows\CurrentVersion\Run",
+                writable: true);
+            key?.SetValue("Mobile Mouse", $"\"{Application.ExecutablePath}\"");
+        }
+        catch { }
         SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.UserPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.ResizeRedraw, true);
 
         trayIcon = new NotifyIcon
@@ -359,6 +371,12 @@ public partial class Form1 : Form
                 break;
             case HitId.NavAbout:
                 SwitchTab(NavTab.About);
+                break;
+            case HitId.DeveloperLink:
+                try { Process.Start(new ProcessStartInfo("https://sr-imran.github.io/sri/") { UseShellExecute = true }); } catch { }
+                break;
+            case HitId.DownloadSite:
+                try { Process.Start(new ProcessStartInfo("https://sr-imran.github.io/Mobile-Mouse/") { UseShellExecute = true }); } catch { }
                 break;
             case HitId.ActionMain:
                 if (server.ClientConnected)
@@ -907,6 +925,9 @@ public partial class Form1 : Form
 
         g.DrawString("Control your Windows PC wirelessly over local Wi-Fi with zero internet dependency.", subFont, mBrush, area.X + 26, area.Y + 94);
         g.DrawString("Made by Imran", subFont, bBrush, area.X + 26, area.Y + 112);
+        g.DrawString("Download Site", subFont, bBrush, area.X + 122, area.Y + 112);
+        hitTargets[HitId.DeveloperLink] = new Rectangle(area.X + 26, area.Y + 108, 90, 22);
+        hitTargets[HitId.DownloadSite] = new Rectangle(area.X + 122, area.Y + 108, 105, 22);
 
         (string title, string desc)[] features =
         [

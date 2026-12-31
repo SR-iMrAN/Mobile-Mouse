@@ -1,5 +1,9 @@
 package com.mobilemouse
 
+import android.app.Activity
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -14,10 +18,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlin.math.roundToInt
+import com.google.zxing.integration.android.IntentIntegrator
 
 @Composable
 internal fun SettingsScreen(
@@ -33,9 +39,14 @@ internal fun SettingsScreen(
     onTapToClickChange: (Boolean) -> Unit,
     onNaturalScrollChange: (Boolean) -> Unit,
     onReconnect: () -> Unit,
-    onManualConnect: (String) -> Unit
+    onManualConnect: (String) -> Unit,
+    savedEndpoints: List<String>,
+    onSwitchDevice: (String) -> Unit
 ) {
     var manualIp by remember { mutableStateOf("") }
+    val context = LocalContext.current
+    val prefs = remember { context.getSharedPreferences("mobile_mouse", Context.MODE_PRIVATE) }
+    var deviceName by remember { mutableStateOf(prefs.getString("device_name", "My PC") ?: "My PC") }
 
     Column(
         modifier = Modifier
@@ -71,6 +82,45 @@ internal fun SettingsScreen(
                             color = AppColors.TextMuted,
                             fontSize = 12.sp
                         )
+                    }
+                }
+
+                Spacer(Modifier.height(12.dp))
+                Surface(
+                    shape = RoundedCornerShape(10.dp),
+                    color = AppColors.ButtonTop,
+                    border = BorderStroke(1.dp, AppColors.ButtonBorder),
+                    modifier = Modifier.fillMaxWidth().clickable {
+                        val activity = context as? Activity
+                        if (activity != null) {
+                            IntentIntegrator(activity)
+                                .setPrompt("Scan the Mobile Mouse QR code")
+                                .setBeepEnabled(true)
+                                .setOrientationLocked(false)
+                                .initiateScan()
+                        }
+                    }
+                ) {
+                    Text(
+                        text = "Scan QR Code",
+                        color = AppColors.TextPrimary,
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.Medium,
+                        modifier = Modifier.fillMaxWidth().padding(14.dp)
+                    )
+                }
+
+                if (savedEndpoints.isNotEmpty()) {
+                    Spacer(Modifier.height(12.dp))
+                    Text("Saved PCs", color = AppColors.TextDim, fontSize = 12.sp)
+                    savedEndpoints.forEach { endpoint ->
+                        Surface(
+                            modifier = Modifier.fillMaxWidth().padding(top = 6.dp).clickable { onSwitchDevice(endpoint) },
+                            shape = RoundedCornerShape(8.dp),
+                            color = Color(0xFF10253F)
+                        ) {
+                            Text(endpoint, color = AppColors.TextPrimary, modifier = Modifier.padding(12.dp), fontSize = 12.sp)
+                        }
                     }
                 }
 
@@ -163,6 +213,24 @@ internal fun SettingsScreen(
             )
         }
 
+        SettingsCard(title = "Device Name") {
+            OutlinedTextField(
+                value = deviceName,
+                onValueChange = {
+                    deviceName = it.take(24)
+                    prefs.edit().putString("device_name", deviceName).apply()
+                },
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth(),
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedBorderColor = Color(0xFF57D5FF),
+                    unfocusedBorderColor = AppColors.ButtonBorder,
+                    focusedTextColor = Color(0xFF57D5FF),
+                    unfocusedTextColor = Color(0xFF57D5FF)
+                )
+            )
+        }
+
         // Info Card
         SettingsCard(title = "About Mobile Mouse") {
             Text(
@@ -187,6 +255,19 @@ internal fun SettingsScreen(
             Text(
                 text = "Made by Imran",
                 color = AppColors.AccentCyan,
+                fontSize = 12.sp,
+                fontWeight = FontWeight.SemiBold,
+                modifier = Modifier.clickable {
+                    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://sr-imran.github.io/sri/")))
+                }
+            )
+            Spacer(Modifier.height(8.dp))
+            Text(
+                text = "Download site",
+                color = AppColors.AccentBlue,
+                modifier = Modifier.clickable {
+                    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://sr-imran.github.io/Mobile-Mouse/")))
+                },
                 fontSize = 12.sp,
                 fontWeight = FontWeight.SemiBold
             )

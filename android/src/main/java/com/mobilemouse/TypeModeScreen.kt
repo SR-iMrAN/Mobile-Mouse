@@ -10,6 +10,7 @@ import android.view.View
 import android.view.inputmethod.InputMethodManager
 import android.widget.EditText
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
@@ -29,7 +30,8 @@ import androidx.compose.ui.viewinterop.AndroidView
 internal fun TypeModeScreen(
     transport: AgentTransport,
     sensitivity: Float,
-    tapToClick: Boolean
+    tapToClick: Boolean,
+    onSwitchMode: (Mode) -> Unit
 ) {
     val context = LocalContext.current
     val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
@@ -62,6 +64,23 @@ internal fun TypeModeScreen(
             .fillMaxSize()
             .background(Brush.verticalGradient(listOf(AppColors.BgTop, AppColors.BgBottom)))
     ) {
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                listOf(Mode.MOUSE, Mode.TYPE, Mode.KEYBOARD, Mode.SETTINGS).forEach { item ->
+                    androidx.compose.material3.Surface(
+                        modifier = Modifier.weight(1f).height(34.dp).clickable { onSwitchMode(item) },
+                        shape = androidx.compose.foundation.shape.RoundedCornerShape(17.dp),
+                        color = if (item == Mode.TYPE) AppColors.AccentBlue else AppColors.CardMid
+                    ) {
+                        androidx.compose.foundation.layout.Box(contentAlignment = androidx.compose.ui.Alignment.Center) {
+                            Text(item.label, color = Color.White, fontSize = 11.sp)
+                        }
+                    }
+                }
+            }
+
         Box(
             modifier = Modifier
                 .fillMaxWidth()
