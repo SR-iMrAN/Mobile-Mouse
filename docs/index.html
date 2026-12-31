@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mobile Mouse — Wireless PC Mouse &amp; Keyboard Controller</title>
+  <meta name="description" content="Mobile Mouse turns your Android phone into a low-latency wireless mouse, touchpad, and 104-key PC keyboard over local Wi-Fi. Download the Windows agent (.exe) and Android APK." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="9" fill="#0F172A" />
+          <path d="M19 7.5a9.5 9.5 0 0 1 9.5 9.5" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" />
+          <path d="M19 11.5a5.5 5.5 0 0 1 5.5 5.5" stroke="#60A5FA" stroke-width="2" stroke-linecap="round" />
+          <g transform="translate(15.5 20.5) rotate(38)">
+            <rect x="-5" y="-8.5" width="10" height="17" rx="5" fill="#2563EB" />
+            <line x1="-4" y1="-1" x2="4" y2="-1" stroke="#0F172A" stroke-width="1.3" />
+            <line x1="0" y1="-8" x2="0" y2="-1" stroke="#0F172A" stroke-width="1.3" />
+            <rect x="-1" y="-5.5" width="2" height="3.2" rx="1" fill="#BAE6FD" />
+          </g>
+        </svg>
+        <span>Mobile Mouse</span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Primary Navigation">
+        <a href="#features">Overview</a>
+        <a href="#ui-preview">UI Preview</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#download">Download</a>
+        <a href="#developer">Developer</a>
+        <a href="#terms">Terms</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#download" class="btn-nav">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span>Download</span>
+        </a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Toggle Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Local Wi-Fi Remote Input Suite — v1.0</div>
+          <h1>Control your Windows PC from your phone over local Wi-Fi.</h1>
+          <p class="hero-lead">
+            Mobile Mouse pairs a native Android Jetpack Compose controller with a lightweight Windows desktop agent. Get a precision touchpad, tactile scroll wheel, integrated typing keyboard, and full 104-key landscape layout with zero internet connection or cloud accounts.
+          </p>
+
+          <div class="hero-downloads">
+            <a href="downloads/MobileMouse-Setup.exe" download="MobileMouse-Setup.exe" class="btn-download-hero windows">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M3 5.5L10.5 4.4V11.3H3V5.5ZM11.5 4.2L21 2.8V11.3H11.5V4.2ZM3 12.4H10.5V19.4L3 18.3V12.4ZM11.5 12.4H21V21L11.5 19.6V12.4Z" />
+              </svg>
+              <span class="btn-download-copy">
+                <span class="btn-download-title">Download for Windows</span>
+                <span class="btn-download-sub">MobileMouse-Setup.exe — Win 10/11</span>
+              </span>
+            </a>
+
+            <a href="downloads/MobileMouse.apk" download="MobileMouse-v1.0.apk" class="btn-download-hero android">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="6" y="2" width="12" height="20" rx="2.5" />
+                <line x1="12" y1="18" x2="12.01" y2="18" />
+              </svg>
+              <span class="btn-download-copy">
+                <span class="btn-download-title">Download for Android</span>
+                <span class="btn-download-sub">MobileMouse.apk — Android 8.0+ (8.4 MB)</span>
+              </span>
+            </a>
+          </div>
+
+          <div class="hero-specs">
+            <span class="spec-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12.55a11 11 0 0 1 14.08 0" />
+                <path d="M1.42 9a16 16 0 0 1 21.16 0" />
+                <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
+                <circle cx="12" cy="20" r="1" />
+              </svg>
+              UDP Port 5354 Local LAN
+            </span>
+            <span class="spec-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+              No Internet or Cloud Server
+            </span>
+            <span class="spec-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+              </svg>
+              Sub-10 ms Typical Wi-Fi Latency
+            </span>
+          </div>
+        </div>
+
+        <div class="hero-showcase">
+          <div class="desktop-frame">
+            <img src="assets/windows-agent-ui.png" alt="Mobile Mouse Windows Desktop Agent" />
+          </div>
+          <div class="mobile-strip">
+            <div class="mini-phone-card">
+              <img src="assets/mobile-mouse-mode.png" alt="Mouse Mode Preview" />
+              <div class="mini-phone-meta">
+                <strong>Mouse Mode</strong>
+                <span>Precision touchpad, left and right buttons, and tactile scroll wheel.</span>
+              </div>
+            </div>
+            <div class="mini-phone-card">
+              <img src="assets/mobile-type-mode.png" alt="Type Mode Preview" />
+              <div class="mini-phone-meta">
+                <strong>Type Mode</strong>
+                <span>Touchpad paired with integrated dark QWERTY input and quick suggestions.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Basic Information & Features -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Basic Information</div>
+          <h2 class="section-title">Everything required to operate a Windows desktop from across the room.</h2>
+          <p class="section-desc">
+            Designed as a single-purpose local utility with minimal memory overhead, native Win32 input synthesis, and clean multi-mode mobile ergonomics.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="6" y="3" width="12" height="18" rx="6" />
+                <line x1="12" y1="7" x2="12" y2="11" />
+              </svg>
+            </div>
+            <h3>Precision Touchpad &amp; Clicks</h3>
+            <p>
+              Smooth relative cursor tracking with tap-to-click support, dedicated Left and Right click panels supporting click-and-drag, and adjustable cursor sensitivity.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="17 11 12 6 7 11" />
+                <polyline points="17 18 12 13 7 18" />
+              </svg>
+            </div>
+            <h3>Tactile Scroll Wheel</h3>
+            <p>
+              Dedicated vertical scroll strip sending Windows wheel events with configurable scroll speed and optional natural scroll direction reversal.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="5" width="20" height="14" rx="2" />
+                <line x1="6" y1="10" x2="6.01" y2="10" />
+                <line x1="10" y1="10" x2="10.01" y2="10" />
+                <line x1="14" y1="10" x2="14.01" y2="10" />
+                <line x1="18" y1="10" x2="18.01" y2="10" />
+                <line x1="7" y1="15" x2="17" y2="15" />
+              </svg>
+            </div>
+            <h3>Integrated Type Mode</h3>
+            <p>
+              Combine a compact top touchpad with a dark QWERTY keyboard, quick-tap word suggestions, symbol layer, and optional system IME fallback.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="1" />
+                <rect x="14" y="3" width="7" height="7" rx="1" />
+                <rect x="3" y="14" width="7" height="7" rx="1" />
+                <rect x="14" y="14" width="7" height="7" rx="1" />
+              </svg>
+            </div>
+            <h3>Full 104-Key PC Keyboard</h3>
+            <p>
+              Landscape keyboard mode maps directly to Windows virtual-key codes for F1-F12, navigation keys, arrow pad, numeric keypad, and sticky Ctrl/Alt/Shift/Win shortcuts.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3 2" />
+              </svg>
+            </div>
+            <h3>Automatic LAN Discovery</h3>
+            <p>
+              Zero IP configuration required on standard home networks. The Android client broadcasts a UDP discovery probe on port 5354 and pairs automatically, with manual IP entry as fallback.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" />
+                <rect x="14" y="3" width="7" height="7" />
+                <rect x="3" y="14" width="7" height="7" />
+                <path d="M14 14h3v3h-3zM18 18h3v3h-3z" />
+              </svg>
+            </div>
+            <h3>Desktop Dashboard &amp; QR Endpoint</h3>
+            <p>
+              The Windows agent monitors real-time round-trip latency, connected device name, local IPv4 address, activity logs, and encodes connection info in a scannable QR code.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- UI Preview -->
+    <section class="section section-subtle" id="ui-preview">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">User Interface</div>
+          <h2 class="section-title">Unified desktop and mobile interfaces built for clarity.</h2>
+          <p class="section-desc">
+            Inspect every screen across the Windows Desktop Agent and Android controller app. Select a mode below to view details.
+          </p>
+        </div>
+
+        <div class="preview-tabs" role="tablist" aria-label="Interface Screens">
+          <button type="button" class="preview-tab active" data-preview="windows">Windows Desktop Agent</button>
+          <button type="button" class="preview-tab" data-preview="mouse">Mouse Mode</button>
+          <button type="button" class="preview-tab" data-preview="type">Type Mode</button>
+          <button type="button" class="preview-tab" data-preview="keyboard">Keyboard Mode (Landscape)</button>
+        </div>
+
+        <div class="preview-stage">
+          <div class="preview-media">
+            <img id="preview-image" src="assets/windows-agent-ui.png" alt="Mobile Mouse Windows Desktop Agent Dashboard" />
+          </div>
+          <div class="preview-details">
+            <h3 id="preview-title">Windows Desktop Agent</h3>
+            <p id="preview-desc"></p>
+            <ul class="preview-list" id="preview-list"></ul>
+          </div>
+        </div>
+
+        <div class="gallery-grid">
+          <div class="gallery-item" data-preview="windows">
+            <div class="gallery-thumb">
+              <img src="assets/windows-agent-ui.png" alt="Windows Desktop Agent" />
+            </div>
+            <div class="gallery-caption">
+              <strong>Windows Agent</strong>
+              <span>Status, Latency &amp; QR Code</span>
+            </div>
+          </div>
+          <div class="gallery-item" data-preview="mouse">
+            <div class="gallery-thumb">
+              <img src="assets/mobile-mouse-mode.png" alt="Android Mouse Mode" />
+            </div>
+            <div class="gallery-caption">
+              <strong>Mouse Mode</strong>
+              <span>Touchpad, Clicks &amp; Scroll</span>
+            </div>
+          </div>
+          <div class="gallery-item" data-preview="type">
+            <div class="gallery-thumb">
+              <img src="assets/mobile-type-mode.png" alt="Android Type Mode" />
+            </div>
+            <div class="gallery-caption">
+              <strong>Type Mode</strong>
+              <span>Touchpad &amp; Quick Typing</span>
+            </div>
+          </div>
+          <div class="gallery-item" data-preview="keyboard">
+            <div class="gallery-thumb">
+              <img src="assets/mobile-keyboard-mode.png" alt="Android Landscape Keyboard" />
+            </div>
+            <div class="gallery-caption">
+              <strong>Keyboard Mode</strong>
+              <span>Full 104-Key Landscape Layout</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section" id="how-it-works">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">How It Works</div>
+          <h2 class="section-title">Direct local UDP transport from phone touch events to Win32 input.</h2>
+          <p class="section-desc">
+            No intermediate relay servers, external logins, or internet routing. Everything travels directly across your private Wi-Fi subnet.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">STEP 01</span>
+            <h3>Launch Windows Agent</h3>
+            <p>Open <code>WindowsAgent.exe</code> on your Windows 10 or 11 PC and allow local private-network access if prompted by Windows Firewall.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">STEP 02</span>
+            <h3>Join the Same Wi-Fi</h3>
+            <p>Connect your Android phone (Android 8.0+) and your Windows computer to the same local Wi-Fi network or subnet.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">STEP 03</span>
+            <h3>Auto-Discover on UDP 5354</h3>
+            <p>The Android app broadcasts a <code>DISCOVER</code> datagram on UDP port <code>5354</code> and locks onto the desktop agent response automatically.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">STEP 04</span>
+            <h3>Native Input Synthesis</h3>
+            <p>Touchpad deltas, scroll wheels, Unicode characters, and virtual keycodes are dispatched immediately through Windows <code>SendInput</code>.</p>
+          </div>
+        </div>
+
+        <div class="arch-panel">
+          <div>
+            <h3>UDP JSON Protocol</h3>
+            <p>
+              Every gesture and keystroke is encoded as a compact UTF-8 JSON datagram sent to port <code>5354</code>. High-frequency cursor motion avoids TCP head-of-line blocking, keeping pointer response immediate.
+            </p>
+            <p>
+              A lightweight 1-second <code>PING</code> / <code>PONG</code> heartbeat reports real round-trip latency and connected device identity back to the desktop dashboard.
+            </p>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Message Type</th>
+                  <th>Action on Windows</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>DISCOVER</code></td>
+                  <td>Broadcast discovery handshake on UDP <code>5354</code></td>
+                </tr>
+                <tr>
+                  <td><code>MOVE</code> / <code>SCROLL</code></td>
+                  <td>Relative cursor delta &amp; vertical mouse wheel ticks</td>
+                </tr>
+                <tr>
+                  <td><code>LEFT_*</code> / <code>RIGHT_*</code></td>
+                  <td>Mouse button press and release events</td>
+                </tr>
+                <tr>
+                  <td><code>TEXT</code></td>
+                  <td>Unicode character injection via Win32 <code>SendInput</code></td>
+                </tr>
+                <tr>
+                  <td><code>KEY_DOWN</code> / <code>KEY_UP</code></td>
+                  <td>Physical Windows virtual-key codes (<code>VK_*</code>)</td>
+                </tr>
+                <tr>
+                  <td><code>PING</code> / <code>PONG</code></td>
+                  <td>Session keepalive and millisecond RTT latency telemetry</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download Section -->
+    <section class="section section-subtle" id="download">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Downloads</div>
+          <h2 class="section-title">Get Mobile Mouse for Windows and Android.</h2>
+          <p class="section-desc">
+            Install both components to start controlling your PC. Both installers are hosted directly with verified SHA-256 checksums.
+          </p>
+        </div>
+
+        <div class="download-grid">
+          <!-- Windows Download Card -->
+          <article class="download-card">
+            <div>
+              <div class="download-card-head">
+                <div class="platform-badge">
+                  <span class="platform-icon windows">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M3 5.5L10.5 4.4V11.3H3V5.5ZM11.5 4.2L21 2.8V11.3H11.5V4.2ZM3 12.4H10.5V19.4L3 18.3V12.4ZM11.5 12.4H21V21L11.5 19.6V12.4Z" />
+                    </svg>
+                  </span>
+                  <div>
+                    <h3>Windows Desktop Agent</h3>
+                    <div class="download-card-sub">Single-file Windows executable</div>
+                  </div>
+                </div>
+                <span class="version-tag">v1.0 Release</span>
+              </div>
+
+              <ul class="download-specs">
+                <li><strong>Package Format</strong>WindowsAgent.exe (.exe)</li>
+                <li><strong>File Size</strong>207 KB (211,570 bytes)</li>
+                <li><strong>Supported OS</strong>Windows 10 / 11 (x64)</li>
+                <li><strong>Runtime</strong>.NET 8 Desktop Runtime</li>
+              </ul>
+            </div>
+
+            <div>
+              <a href="downloads/WindowsAgent.exe" download="MobileMouse-WindowsAgent.exe" class="btn-download-big windows">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span>Download WindowsAgent.exe</span>
+              </a>
+
+              <div class="checksum-box">
+                <div class="checksum-text">
+                  <span>SHA-256 Checksum</span>
+                  <code id="win-sha">019B4489518305ED2B95E20A626F47103C95EB903F0A5CCA2C4F0F4FAFBBDD95</code>
+                </div>
+                <button type="button" class="btn-copy" data-copy-target="win-sha">Copy</button>
+              </div>
+              <p class="install-notes">
+                Note: Allow local private network access when Windows Firewall prompts so UDP port 5354 can receive packets from your phone.
+              </p>
+            </div>
+          </article>
+
+          <!-- Android Download Card -->
+          <article class="download-card">
+            <div>
+              <div class="download-card-head">
+                <div class="platform-badge">
+                  <span class="platform-icon android">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="6" y="2" width="12" height="20" rx="2.5" />
+                      <line x1="12" y1="18" x2="12.01" y2="18" />
+                    </svg>
+                  </span>
+                  <div>
+                    <h3>Android Controller App</h3>
+                    <div class="download-card-sub">Android APK Installer</div>
+                  </div>
+                </div>
+                <span class="version-tag">v1.0 Build</span>
+              </div>
+
+              <ul class="download-specs">
+                <li><strong>Package Format</strong>MobileMouse.apk (.apk)</li>
+                <li><strong>File Size</strong>8.4 MB (8,804,353 bytes)</li>
+                <li><strong>Supported OS</strong>Android 8.0+ (API 26+)</li>
+                <li><strong>Permissions</strong>Wi-Fi &amp; Network State only</li>
+              </ul>
+            </div>
+
+            <div>
+              <a href="downloads/MobileMouse.apk" download="MobileMouse-v1.0.apk" class="btn-download-big android">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span>Download MobileMouse.apk</span>
+              </a>
+
+              <div class="checksum-box">
+                <div class="checksum-text">
+                  <span>SHA-256 Checksum</span>
+                  <code id="apk-sha">BB6DC6CBA75F00D5531533D67FCDF845BFE77E0A71144FA68D7D64D0B5676F31</code>
+                </div>
+                <button type="button" class="btn-copy" data-copy-target="apk-sha">Copy</button>
+              </div>
+              <p class="install-notes">
+                Note: When sideloading an APK outside Google Play, grant your browser or file manager permission to install unknown apps.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Developer Section -->
+    <section class="section" id="developer">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Developer</div>
+          <h2 class="section-title">Engineered for native speed and zero external dependencies.</h2>
+          <p class="section-desc">
+            Information about the developer, architecture choices, and building both executables directly from source.
+          </p>
+        </div>
+
+        <div class="dev-grid">
+          <div class="dev-card">
+            <div class="dev-profile">
+              <div class="dev-avatar">SI</div>
+              <div>
+                <h3>S R Imran</h3>
+                <span>Creator &amp; Lead Developer — Mobile Mouse</span>
+              </div>
+            </div>
+            <p>
+              Mobile Mouse was built to provide a clean, zero-latency local remote control experience without intrusive ads, background account sync, or heavy web wrappers. Both client and agent use native platform rendering and direct socket communication.
+            </p>
+            <div class="stack-tags">
+              <span class="stack-tag">Kotlin</span>
+              <span class="stack-tag">Jetpack Compose</span>
+              <span class="stack-tag">C# / .NET 8</span>
+              <span class="stack-tag">WinForms GDI+</span>
+              <span class="stack-tag">Win32 SendInput</span>
+              <span class="stack-tag">UDP Sockets</span>
+            </div>
+          </div>
+
+          <div class="dev-card">
+            <h3>Build from Source</h3>
+            <p>
+              Compile the Windows desktop agent and Android APK directly from the repository using the .NET 8 SDK and Android Gradle toolchain:
+            </p>
+            <pre class="code-block"><code># Windows Desktop Agent (.NET 8)
+dotnet build src\WindowsAgent\WindowsAgent.csproj -c Release
+
+# Single-file Executable Publish
+dotnet publish src\WindowsAgent\WindowsAgent.csproj -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true
+
+# Android Controller APK (Gradle)
+.\gradlew.bat assembleDebug</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Terms, Privacy & Security -->
+    <section class="section section-subtle" id="terms">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Terms &amp; Policies</div>
+          <h2 class="section-title">Terms of Use, Privacy Commitment, and Security Boundaries.</h2>
+          <p class="section-desc">
+            Clear documentation of data handling, private-network assumptions, and Windows operating system limits.
+          </p>
+        </div>
+
+        <div class="terms-grid">
+          <article class="policy-card">
+            <h3>Terms of Use</h3>
+            <ul>
+              <li>Mobile Mouse is intended solely for controlling computers you own or have explicit authorization to administer.</li>
+              <li>The software is provided on an "as-is" basis without warranties of fitness for mission-critical or unattended remote systems.</li>
+              <li>Users are responsible for securing their local Wi-Fi network and firewall rules before exposing local control ports.</li>
+            </ul>
+          </article>
+
+          <article class="policy-card">
+            <h3>Privacy Policy</h3>
+            <ul>
+              <li>No user accounts, analytics trackers, crash telemetry uploads, or remote cloud servers are used by either application.</li>
+              <li>Cursor coordinates, keystrokes, and device names remain strictly inside your private LAN between your phone and PC.</li>
+              <li>No input history or typed text is logged to disk by the Windows agent or stored persistently on the Android device.</li>
+            </ul>
+          </article>
+
+          <article class="policy-card">
+            <h3>Security &amp; Known Limits</h3>
+            <ul>
+              <li>This release trusts devices capable of reaching UDP port <code>5354</code> and should only be used on trusted private Wi-Fi networks, not public hotspots.</li>
+              <li>Windows User Interface Privilege Isolation (UIPI) blocks standard <code>SendInput</code> calls on lock screens, login prompts, and elevated UAC dialogs.</li>
+              <li>Guest Wi-Fi networks with AP isolation enabled block UDP broadcast discovery; use manual PC IP entry in Settings if needed.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <svg width="24" height="24" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <rect width="36" height="36" rx="8" fill="#1E293B" />
+              <g transform="translate(18 19) rotate(38)">
+                <rect x="-4.5" y="-8" width="9" height="16" rx="4.5" fill="#3B82F6" />
+              </g>
+            </svg>
+            <span>Mobile Mouse</span>
+          </div>
+          <p class="footer-desc">
+            Local-network Android-to-Windows wireless mouse and keyboard controller. Built for low latency and complete privacy.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Documentation</h4>
+          <ul>
+            <li><a href="#features">Basic Information</a></li>
+            <li><a href="#ui-preview">UI Preview</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#developer">Developer</a></li>
+            <li><a href="#terms">Terms &amp; Privacy</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Downloads</h4>
+          <ul>
+            <li><a href="downloads/WindowsAgent.exe" download="MobileMouse-WindowsAgent.exe">Windows Agent (.exe)</a></li>
+            <li><a href="downloads/MobileMouse.apk" download="MobileMouse-v1.0.apk">Android App (.apk)</a></li>
+            <li><a href="#download">Checksums &amp; Requirements</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Copyright &copy; 2026 S R Imran. Mobile Mouse.</span>
+        <span>Local LAN Protocol — UDP Port 5354</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

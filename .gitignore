@@ -1,0 +1,9 @@
+.gradle/
+build/
+**/bin/
+**/obj/
+**/build/
+*.keystore
+*.jks
+local.properties
+phone-screen.png
