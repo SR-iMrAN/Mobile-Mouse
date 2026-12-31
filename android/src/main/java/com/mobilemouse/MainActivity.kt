@@ -120,9 +120,10 @@ private fun MobileMouseApp(transport: AgentTransport) {
             latencyMs = rtt
         }
         transport.start()
-        runCatching {
-            availableRelease = updateManager.check()
-        }
+        runCatching { availableRelease = updateManager.check() }
+            .onFailure { error ->
+                Log.w("MobileMouse", "Update check failed", error)
+            }
     }
 
     availableRelease?.let { release ->

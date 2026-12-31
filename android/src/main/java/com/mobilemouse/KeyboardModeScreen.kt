@@ -97,7 +97,7 @@ internal fun KeyboardModeScreen(
             .displayCutoutPadding()
             .padding(horizontal = outerPad, vertical = 4.dp)
     ) {
-        // Top-right window controls (—  ↗↙  ×) matching reference image
+        // Device name + top-right window controls
         Row(
             modifier = Modifier.fillMaxWidth().height(24.dp).padding(end = 6.dp),
             horizontalArrangement = Arrangement.SpaceBetween,

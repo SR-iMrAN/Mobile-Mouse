@@ -5,7 +5,6 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Environment
-import androidx.core.content.FileProvider
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
@@ -25,7 +24,11 @@ internal class UpdateManager(private val context: Context) {
     }
 
     suspend fun check(): ReleaseInfo? = withContext(Dispatchers.IO) {
-        val json = URL(UPDATE_URL).readText()
+        val json = URL(UPDATE_URL).openConnection().run {
+            connectTimeout = 10000
+            readTimeout = 10000
+            getInputStream().bufferedReader().use { it.readText() }
+        }
         val root = JSONObject(json)
         val remoteCode = root.getInt("androidVersionCode")
         val localCode = context.packageManager.getPackageInfo(context.packageName, 0).longVersionCode

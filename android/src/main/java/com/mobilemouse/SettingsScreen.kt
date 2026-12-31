@@ -146,7 +146,26 @@ internal fun SettingsScreen(
                         shape = RoundedCornerShape(8.dp),
                         color = Color(0xFF10253F)
                     ) {
-                        Text(endpoint, color = AppColors.TextPrimary, modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp), fontSize = 11.sp)
+                        Row(
+                            modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 7.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = prefs.getString("pc_name_$endpoint", "Saved PC") ?: "Saved PC",
+                                    color = AppColors.TextPrimary,
+                                    fontSize = 12.sp,
+                                    fontWeight = FontWeight.SemiBold
+                                )
+                                Text(
+                                    text = endpoint,
+                                    color = AppColors.TextDim,
+                                    fontSize = 10.sp
+                                )
+                            }
+                            Text("Switch", color = AppColors.AccentBlue, fontSize = 10.sp)
+                        }
                     }
                 }
             }
