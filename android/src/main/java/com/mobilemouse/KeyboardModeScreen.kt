@@ -110,6 +110,7 @@ internal fun KeyboardModeScreen(
                     prefs.edit().putString("device_name", deviceName).apply()
                 },
                 singleLine = true,
+                placeholder = { Text("Device name", color = Color(0xFF57D5FF).copy(alpha = 0.55f), fontSize = 14.sp) },
                 colors = TextFieldDefaults.colors(
                     focusedContainerColor = Color(0xFF10253F),
                     unfocusedContainerColor = Color(0xFF10253F),
@@ -118,7 +119,12 @@ internal fun KeyboardModeScreen(
                     focusedIndicatorColor = Color(0xFF57D5FF),
                     unfocusedIndicatorColor = Color(0xFF2E4161)
                 ),
-                modifier = Modifier.width(180.dp).height(24.dp)
+                textStyle = androidx.compose.ui.text.TextStyle(
+                    color = Color(0xFF57D5FF),
+                    fontSize = 18.sp,
+                    fontWeight = androidx.compose.ui.text.font.FontWeight.Bold
+                ),
+                modifier = Modifier.width(220.dp).height(34.dp)
             )
             Row(verticalAlignment = Alignment.CenterVertically) {
             TopBarActionIcon(onClick = onClose) {

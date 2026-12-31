@@ -85,12 +85,32 @@ internal fun SettingsScreen(
                     }
                 }
 
-                Spacer(Modifier.height(12.dp))
                 Surface(
                     shape = RoundedCornerShape(10.dp),
+                    color = AppColors.AccentBlue,
+                    modifier = Modifier.clickable(onClick = onReconnect)
+                ) {
+                    Text(
+                        text = if (connected) "Refresh" else "Reconnect",
+                        color = Color.White,
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 9.dp)
+                    )
+                }
+            }
+
+            Spacer(Modifier.height(10.dp))
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Surface(
+                    shape = RoundedCornerShape(9.dp),
                     color = AppColors.ButtonTop,
                     border = BorderStroke(1.dp, AppColors.ButtonBorder),
-                    modifier = Modifier.fillMaxWidth().clickable {
+                    modifier = Modifier.weight(1f).clickable {
                         val activity = context as? Activity
                         if (activity != null) {
                             IntentIntegrator(activity)
@@ -104,38 +124,30 @@ internal fun SettingsScreen(
                     Text(
                         text = "Scan QR Code",
                         color = AppColors.TextPrimary,
-                        fontSize = 13.sp,
+                        fontSize = 12.sp,
                         fontWeight = FontWeight.Medium,
-                        modifier = Modifier.fillMaxWidth().padding(14.dp)
+                        modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 9.dp)
                     )
                 }
+                Text(
+                    text = "Or enter IP below",
+                    color = AppColors.TextDim,
+                    fontSize = 11.sp,
+                    modifier = Modifier.weight(1f)
+                )
+            }
 
-                if (savedEndpoints.isNotEmpty()) {
-                    Spacer(Modifier.height(12.dp))
-                    Text("Saved PCs", color = AppColors.TextDim, fontSize = 12.sp)
-                    savedEndpoints.forEach { endpoint ->
-                        Surface(
-                            modifier = Modifier.fillMaxWidth().padding(top = 6.dp).clickable { onSwitchDevice(endpoint) },
-                            shape = RoundedCornerShape(8.dp),
-                            color = Color(0xFF10253F)
-                        ) {
-                            Text(endpoint, color = AppColors.TextPrimary, modifier = Modifier.padding(12.dp), fontSize = 12.sp)
-                        }
+            if (savedEndpoints.isNotEmpty()) {
+                Spacer(Modifier.height(8.dp))
+                Text("Saved PCs", color = AppColors.TextDim, fontSize = 11.sp)
+                savedEndpoints.forEach { endpoint ->
+                    Surface(
+                        modifier = Modifier.fillMaxWidth().padding(top = 5.dp).clickable { onSwitchDevice(endpoint) },
+                        shape = RoundedCornerShape(8.dp),
+                        color = Color(0xFF10253F)
+                    ) {
+                        Text(endpoint, color = AppColors.TextPrimary, modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp), fontSize = 11.sp)
                     }
-                }
-
-                Surface(
-                    shape = RoundedCornerShape(10.dp),
-                    color = AppColors.AccentBlue,
-                    modifier = Modifier.clickable(onClick = onReconnect)
-                ) {
-                    Text(
-                        text = if (connected) "Refresh" else "Reconnect",
-                        color = Color.White,
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 9.dp)
-                    )
                 }
             }
 
